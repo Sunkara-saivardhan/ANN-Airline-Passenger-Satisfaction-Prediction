@@ -1,89 +1,44 @@
 # ANN Airline Passenger Satisfaction Prediction
 
-A machine learning project that uses an Artificial Neural Network (ANN) to predict airline passenger satisfaction based on passenger information, travel details, and service ratings.
+A TensorFlow/Keras notebook for predicting airline passenger satisfaction from structured survey data.
 
-## Project Overview
+## Problem
 
-The goal of this project is to predict whether an airline passenger is:
+Classify passengers as satisfied or neutral/dissatisfied using travel details, delays, and service ratings.
 
-- Satisfied
-- Neutral or Dissatisfied
+## Tech stack
 
-The project uses an Artificial Neural Network built with TensorFlow/Keras and includes data preprocessing, categorical encoding, feature scaling, train-test splitting, and binary classification.
+Python, Jupyter, TensorFlow, Keras, scikit-learn, pandas, NumPy
 
-## Dataset
+## Features
 
-The project uses the Airline Passenger Satisfaction dataset.
+Prepare numerical and categorical fields and train a neural network for binary classification.
 
-The dataset contains passenger information, travel details, delays, and ratings for different airline services.
+## Approach
 
-### Target Variable
+The notebook combines median imputation and scaling for numerical features with imputation and one-hot encoding for categorical features. Use the notebook to inspect the model and evaluation workflow.
 
-`Satisfaction`
+## Run locally
 
-The target contains two classes:
+Clone the repository and create a virtual environment.
 
-- `Satisfied`
-- `Neutral or Dissatisfied`
+```bash
+git clone https://github.com/Sunkara-saivardhan/ANN-Airline-Passenger-Satisfaction-Prediction.git
+cd ANN-Airline-Passenger-Satisfaction-Prediction
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install jupyterlab tensorflow keras scikit-learn pandas numpy
+python -m jupyterlab
+```
 
-## Features Used
+Open `ANN_with_classfication.ipynb`. Supply `airline_passenger_satisfaction.csv` separately. The first data-loading cell uses `/content/airline_passenger_satisfaction.csv` for Colab. If running locally, select the CSV path in your working copy before running the cells in order.
 
-The model uses features including:
+## Project structure
 
-- Gender
-- Age
-- Customer Type
-- Type of Travel
-- Class
-- Flight Distance
-- Departure Delay
-- Arrival Delay
-- Departure and Arrival Time Convenience
-- Check-in Service
-- Online Boarding
-- On-board Service
-- Seat Comfort
-- Leg Room Service
-- Cleanliness
-- Food and Drink
-- In-flight Service
-- In-flight Wifi Service
-- In-flight Entertainment
-- Baggage Handling
+`ANN_with_classfication.ipynb` contains preprocessing, training, and evaluation. The dataset is supplied separately.
 
-The following columns were removed during preprocessing:
+## Screenshot
 
-- ID
-- Ease of Online Booking
-- Gate Location
+<!-- Add a screenshot in docs/ or assets/ and link it here. -->
 
-## Data Preprocessing
-
-The preprocessing pipeline handles numerical and categorical features separately.
-
-### Numerical Features
-
-The numerical preprocessing consists of:
-
-1. Missing-value imputation using the median
-2. Standardization using `StandardScaler`
-
-### Categorical Features
-
-The categorical preprocessing consists of:
-
-1. Missing-value imputation using the most frequent value
-2. One-hot encoding using `OneHotEncoder`
-
-The preprocessing is implemented using Scikit-learn's `ColumnTransformer` and `Pipeline`.
-
-```python
-num_transformation = Pipeline(steps=[
-    ("imputer", SimpleImputer(strategy="median")),
-    ("scaling", StandardScaler())
-])
-
-cat_transformation = Pipeline(steps=[
-    ("imputer", SimpleImputer(strategy="most_frequent")),
-    ("onehot", OneHotEncoder(handle_unknown="ignore"))
-])
+_Training or validation curves to be added._
